@@ -108,3 +108,4 @@ RUN chmod 550 "$HOME" && chmod 755 "$HOME/etc" "$HOME/etc/conf"
 WORKDIR $HOME
 
 CMD ["./bin/start-uc-server"]
+# labeler test
