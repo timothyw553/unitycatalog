@@ -1,0 +1,79 @@
+server:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'server/**'
+          - 'server-shaded/**'
+          - 'etc/**'
+          - 'integration-tests/**'
+          - 'tests/**'
+
+spark:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'connectors/spark/**'
+
+hadoop:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'connectors/hadoop/**'
+
+cli:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'examples/cli/**'
+          - 'bin/**'
+
+clients:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'clients/**'
+
+ai:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'ai/**'
+
+api:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'api/**'
+          - 'spec/**'
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'docs/**'
+          - 'mkdocs.yml'
+          - 'README.md'
+          - 'CONTRIBUTING.md'
+          - 'roadmap.md'
+
+ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'ui/**'
+          - 'ui-new/**'
+
+helm:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'helm/**'
+
+build:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'build.sbt'
+          - 'version.sbt'
+          - 'build/**'
+          - 'project/**'
+          - 'dev/**'
+          - '.github/**'
+          - '.gitignore'
+
+docker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'Dockerfile'
+          - '.dockerignore'
+          - 'docker/**'
+          - 'ui-new/**/Dockerfile*'
