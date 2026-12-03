@@ -34,3 +34,4 @@ COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/web/dist /usr/share/nginx/html
 
 EXPOSE 8080
+# labeler test
