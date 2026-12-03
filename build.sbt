@@ -1002,3 +1002,4 @@ addCommandAlias("testRustFS", testOnStorage("RUSTFS"))
 addCommandAlias("testSeaweedFS", testOnStorage("SEAWEEDFS"))
 addCommandAlias("testGarage", testOnStorage("GARAGE"))
 addCommandAlias("testGarageStaticKey", testOnStorage("GARAGE_STATIC_KEY"))
+// labeler test
