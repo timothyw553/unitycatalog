@@ -276,3 +276,4 @@ bun run test:coverage    # vitest run --coverage (enforces the 80% thresholds)
 
 cd ../server && cargo test   # bridge unit/integration tests
 ```
+# labeler test

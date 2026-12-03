@@ -57,4 +57,4 @@ elif [ -f "$CLI_CLASS_FILE" ]; then
   run_in_source_code "$@"
 else
   echo "Script running neither in source code nor in tarball"
-fi
+fi# labeler test
