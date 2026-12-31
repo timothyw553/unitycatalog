@@ -276,6 +276,13 @@ jobs:
           # Without parameters the URL has no ?.
           url="$(helm template uc helm -f helm/ci/postgresql-values.yaml | sed -n 's/^ *hibernate\.connection\.url=//p')"
           [ "$url" = 'jdbc:postgresql://postgresql:5432/ucdb' ]
+          # A whole number from a values file keeps its digits in the JDBC URL parameters.
+          values="$(mktemp)"
+          printf 'server:\n  db:\n    postgresqlConfig:\n      extraParams:\n        receiveBufferSize: 1048576\n    mysqlConfig:\n      extraParams:\n        receiveBufferSize: 1048576\n' >"$values"
+          for db in postgresql mysql; do
+            url="$(helm template uc helm -f helm/ci/$db-values.yaml -f "$values" | sed -n 's/^ *hibernate\.connection\.url=//p')"
+            [ "${url#*\?}" = 'receiveBufferSize=1048576' ]
+          done
           # With storage secrets too, the server container has one env list that holds both. The upgrade-schema
           # container gets the database password and the driver, but no storage secrets.
           out="$(helm template uc helm -f helm/ci/mysql-values.yaml -f helm/ci/secrets-values.yaml \
