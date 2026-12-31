@@ -78,6 +78,12 @@ jobs:
           grep -qE '^ *x\.qhuge=9007199254740993$' <<<"$out"
           grep -qE '^ *y\.set=1800000$' <<<"$out"
           grep -qE '^ *y\.big=9007199254740993$' <<<"$out"
+          # A whole number in a database's extraParams reaches the JDBC URL as an integer too.
+          printf 'server:\n  db:\n    postgresqlConfig:\n      extraParams:\n        socketTimeout: 1800000\n    mysqlConfig:\n      extraParams:\n        socketTimeout: 1800000\n' >"$values"
+          pg="$(helm template uc helm -f helm/ci/postgresql-values.yaml -f "$values" --show-only templates/server/configmap.yaml)"
+          grep -qE 'socketTimeout=1800000(&|$)' <<<"$pg"
+          my="$(helm template uc helm -f helm/ci/mysql-values.yaml -f "$values" --show-only templates/server/configmap.yaml)"
+          grep -qE 'socketTimeout=1800000(&|$)' <<<"$my"
 
   helm-chart:
     name: Lint and install the Helm chart (${{ matrix.db }})
